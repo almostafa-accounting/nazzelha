@@ -1,5 +1,5 @@
 var CACHE='nazzelha-v1';
-var FILES=['./','./index.html','./manifest.webmanifest','./4-icon-192.png','./5-icon-512.png'];
+var FILES=['./','./index.html','./manifest.webmanifest',];
 self.addEventListener('install',function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES)}).catch(function(){}));
