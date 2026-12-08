@@ -1,4 +1,4 @@
-var CACHE='nazzelha-v1';
+var CACHE='nazzelha-v2';
 var FILES=['./','./index.html','./manifest.webmanifest',];
 self.addEventListener('install',function(e){
   self.skipWaiting();
