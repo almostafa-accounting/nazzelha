@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نزّلها | تحميل فيديوهات وأغاني</title>
+<meta name="description" content="حط لينك الفيديو أو الأغنية وحمّله على موبايلك: يوتيوب، تيك توك، فيسبوك، إنستجرام، تويتر.">
+<link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#9a6b2f"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نزّلها">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,"Segoe UI",Arial,sans-serif;background:#faf7f2;color:#2b2118;line-height:1.6;-webkit-tap-highlight-color:transparent}
+.w{max-width:820px;margin:0 auto;padding:18px 14px 50px}
+h1{font-size:27px;margin:6px 0 2px}
+.sub{color:#6b5d4f;margin:0 0 14px;font-size:15px}
+.card{background:#fff;border:1px solid #e6dccd;border-radius:14px;padding:14px 16px;margin-top:14px}
+label{font-size:13px;color:#6b5d4f;display:block;margin-bottom:4px;font-weight:700}
+input{width:100%;padding:12px;border:1px solid #cdbfae;border-radius:10px;font:inherit;background:#fff;direction:ltr;text-align:left}
+input:focus{outline:2px solid #e3c48d;border-color:#9a6b2f}
+button{background:#9a6b2f;color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6}
+button.g{background:#efe7da;color:#2b2118}
+button.sm{padding:6px 12px;font-size:13px;border-radius:8px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.row2 button{width:100%}
+.plat{margin-top:10px;min-height:24px;font-size:14px;color:#6b5d4f}
+.chip{display:inline-block;background:#f3ece1;border:1px solid #e0d3bf;border-radius:20px;padding:2px 12px;font-weight:700;color:#7a5a26}
+.chip.bad{background:#f6e0dd;border-color:#e8c3bd;color:#9b2a1d}
+.status{margin-top:12px;font-weight:700;min-height:24px;font-size:15px}
+.status .spin{display:inline-block;width:14px;height:14px;border:2px solid #e0d3bf;border-top-color:#9a6b2f;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-inline-end:7px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ok{color:#2e7d32}.bad{color:#b3261e}
+.res{display:none}
+.res .name{font-weight:700;word-break:break-word;margin:2px 0 10px;font-size:15px}
+.res .acts{display:flex;gap:8px;flex-wrap:wrap}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hist{margin-top:8px}
+.hrow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid #f0e8db}
+.hrow:last-child{border-bottom:0}
+.hrow .t{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.hrow .p{font-size:12px;color:#8a7c6d}
+.empty{color:#8a7c6d;font-size:14px;padding:6px 0}
+h2{font-size:18px;margin:0 0 8px}
+.steps{margin:0;padding-inline-start:20px;font-size:14px;color:#4a3f34}
+.steps li{margin-bottom:6px}
+.plats{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.plats span{background:#f3ece1;border-radius:8px;padding:4px 10px;font-size:13px;color:#6b5d4f}
+.note{font-size:13px;color:#8a7c6d;margin-top:10px}
+a{color:#9a6b2f}
+</style></head><body><div class="w">
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<h1>نزّلها</h1>
+<button class="g sm" id="inst" type="button" style="display:none">ثبّته كبرنامج</button>
+</div>
+<p class="sub">حط لينك الفيديو أو الأغنية، واختار: الفيديو زي ما هو، ولا الصوت لوحده mp3.</p>
+
+<div class="card">
+<label for="url">لينك الفيديو أو الأغنية</label>
+<input id="url" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://www.youtube.com/watch?v=...">
+<div class="plat" id="plat"></div>
+<div class="row2">
+<button id="dlv" type="button">⬇ نزّل الفيديو</button>
+<button id="dla" class="g" type="button">🎵 نزّل الصوت mp3</button>
+</div>
+<div class="status" id="status"></div>
+</div>
+
+<div class="card res" id="res">
+<h2>الملف جاهز</h2>
+<div class="name" id="resName"></div>
+<div class="acts">
+<button id="again" type="button">حمّله تاني</button>
+<button id="copy" class="g" type="button">انسخ لينك الملف</button>
+</div>
+<div class="note" id="resNote"></div>
+<div class="pick" id="pick"></div>
+</div>
+
+<div class="card">
+<h2>آخر التحميلات</h2>
+<div class="hist" id="hist"><div class="empty">لسه محمّلتش حاجة من هنا.</div></div>
+</div>
+
+<div class="card">
+<h2>إزاي تستخدمه؟</h2>
+<ol class="steps">
+<li>افتح الفيديو أو الأغنية في التطبيق اللي فيه (يوتيوب، تيك توك، فيسبوك، إنستجرام، تويتر) واضغط «مشاركة» ثم «نسخ الرابط».</li>
+<li>ارجع هنا، الصق اللينك في الخانة اللي فوق.</li>
+<li>اضغط «نزّل الفيديو» أو «نزّل الصوت mp3»، والملف ينزل في «التنزيلات» على موبايلك.</li>
+</ol>
+<div class="plats"><span>يوتيوب</span><span>تيك توك</span><span>فيسبوك</span><span>إنستجرام</span><span>تويتر / X</span></div>
+<div class="note">بيشتغل من أي متصفح على الموبايل والكمبيوتر. لو اللينك من فيديو خاص أو محتاج تسجيل دخول، التحميل مش هيشتغل.<br>يوتيوب ساعات بيرفض التحميل من الخدمات المجانية (مش من عندنا)، فلو طلعلك خطأ اضغط تاني بعد شوية.</div>
+</div>
+
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+
+var INST=[
+ {u:'https://cobaltapi.cjs.nz'},
+ {u:'https://nodownloadapp-cobalt-instance.hf.space'}
+];
+
+var PLAT=[
+ {k:'youtube', re:/(youtube\.com|youtu\.be|youtube-nocookie\.com)/i, ar:'يوتيوب'},
+ {k:'tiktok', re:/(tiktok\.com|vt\.tiktok\.com)/i, ar:'تيك توك'},
+ {k:'facebook', re:/(facebook\.com|fb\.watch|fb\.me)/i, ar:'فيسبوك'},
+ {k:'instagram', re:/(instagram\.com|instagr\.am)/i, ar:'إنستجرام'},
+ {k:'twitter', re:/(twitter\.com|x\.com|t\.co)/i, ar:'تويتر / X'},
+ {k:'soundcloud', re:/soundcloud\.com/i, ar:'ساوند كلاود'}
+];
+
+var ERR={
+ 'error.api.link.invalid':'اللينك مش صح. اتأكد إنك ناسخه كامل.',
+ 'error.api.link.unsupported':'الموقع ده مش مدعوم.',
+ 'error.api.fetch.fail':'مقدرتش أوصل للفيديو ده. اتأكد إن اللينك شغال ومفتوح للناس.',
+ 'error.api.fetch.empty':'مقدرتش ألاقي الفيديو في اللينك ده. اتأكد إنه مفتوح للناس مش خاص.',
+ 'error.api.fetch.rate':'الخدمة مشغولة شوية. استنى دقيقة وجرب تاني.',
+ 'error.api.fetch.short_link':'اللينك المختصر مش راضي يفتح. افتح الفيديو وانسخ اللينك الطويل.',
+ 'error.api.rate_exceeded':'الخدمة مشغولة شوية. استنى دقيقة وجرب تاني.',
+ 'error.api.content.video.unavailable':'الفيديو ده مش متاح للتحميل.',
+ 'error.api.content.video.livestream':'البث المباشر مش بيتحمّل. جرب بعد ما يخلص.',
+ 'error.api.content.video.age':'الفيديو ده محتاج تسجيل دخول، فمش هينفع يتحمل من هنا.',
+ 'error.api.content.video.region':'الفيديو ده مش متاح في مصر.',
+ 'error.api.content.post.unavailable':'البوست ده مش متاح.',
+ 'error.api.content.post.private':'البوست ده خاص، فمش هينفع يتحمل.',
+ 'error.api.youtube.login':'يوتيوب بيرفض التحميل من الخدمات المجانية دلوقتي. جرب تاني بعد شوية أو جرب فيديو تاني.',
+ 'error.api.auth.jwt.missing':'خدمة التحميل محتاجة تحديث. جرب تاني بعد شوية.',
+ 'error.api.auth.api_key.missing':'خدمة التحميل محتاجة تحديث. جرب تاني بعد شوية.',
+ 'error.api.unknown':'حصلت مشكلة في التحميل. جرب تاني.'
+};
+
+function detect(u){
+ for(var i=0;i<PLAT.length;i++){if(PLAT[i].re.test(u))return PLAT[i]}
+ return {k:'other',ar:'لينك'};
+}
+function norm(u){
+ u=(u||'').trim();
+ if(!u) return '';
+ if(!/^https?:\/\//i.test(u)) u='https://'+u;
+ return u;
+}
+function setStatus(cls,txt){
+ var s=$('status');
+ s.className='status '+(cls||'');
+ s.innerHTML=txt||'';
+}
+function busy(txt){setStatus('', '<span class="spin"></span>'+(txt||'بجهز اللينك...'))}
+
+function post(url,body,ms){
+ return new Promise(function(resolve,reject){
+  var c=new AbortController(), done=false;
+  var t=setTimeout(function(){done=true;c.abort();reject(new Error('timeout'))},ms||30000);
+  fetch(url,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal})
+   .then(function(r){return r.text().then(function(txt){clearTimeout(t);if(done)return;var j=null;try{j=JSON.parse(txt)}catch(e){};resolve({status:r.status,json:j,text:txt})})})
+   .catch(function(e){clearTimeout(t);if(!done){done=true;reject(e)}});
+ });
+}
+
+var last=null;
+
+function order(p){
+ if(p==='tiktok') return [INST[1],INST[0]];
+ return INST.slice();
+}
+
+function go(mode){
+ var raw=$('url').value, u=norm(raw);
+ if(!u){setStatus('bad','حط اللينك الأول.');$('url').focus();return}
+ if(!/^https?:\/\/[^\s.]+\.[^\s]+/i.test(u)){setStatus('bad','اللينك مش صح. اتأكد إنك ناسخه كامل.');return}
+ var p=detect(u).k;
+ $('res').style.display='none';
+ $('dlv').disabled=true;$('dla').disabled=true;
+ busy('بجهز اللينك...');
+ var list=order(p), i=0, lastCode='', retried=false, sawLogin=false;
+ function next(){
+  if(i>=list.length){
+   setStatus('bad', sawLogin? ERR['error.api.youtube.login'] : (ERR[lastCode]||'مقدرتش أحمّل من اللينك ده. جرب تاني، ولو نفس الحكاية ابعتلي اللينك وأنا أشوفه.'));
+   $('dlv').disabled=false;$('dla').disabled=false;
+   return;
+  }
+  var inst=list[i]; i++;
+  if(i>1) busy('بحاول تاني...');
+  var body={url:u,downloadMode:(mode==='audio'?'audio':'auto'),alwaysProxy:true,filenameStyle:'basic'};
+  if(mode==='audio'){body.audioFormat='mp3';body.audioBitrate='128'}
+  else{body.videoQuality='1080';body.youtubeVideoContainer='mp4'}
+  post(inst.u,body,30000).then(function(r){
+   var j=r.json;
+   if(!j){next();return}
+   if(j.status==='tunnel'||j.status==='redirect'){deliver(j,u,mode,p);return}
+   if(j.status==='picker'){picker(j,u,mode,p);return}
+   if(j.status==='local-processing'){
+    var t=(j.tunnel&&j.tunnel[0])||'';
+    if(t){deliver({url:t,filename:(j.output&&j.output.filename)||''},u,mode,p);return}
+    next();return;
+   }
+   if(j.status==='error'){
+    var code=(j.error&&j.error.code)||'error.api.unknown';
+    if(code==='error.api.youtube.login')sawLogin=true;
+    if(code==='error.api.youtube.login'&&!retried){
+     retried=true;
+     setStatus('','<span class="spin"></span>يوتيوب رفض أول مرة، بحاول تاني...');
+     setTimeout(function(){i=0;next()},2500);
+     return;
+    }
+    lastCode=code;
+    next();return;
+   }
+   next();
+  }).catch(function(){next()});
+ }
+ next();
+}
+
+function trigger(url,name){
+ try{
+  var a=document.createElement('a');
+  a.href=url; if(name)a.setAttribute('download',name);
+  a.rel='noopener'; a.target='_self';
+  document.body.appendChild(a); a.click(); a.remove();
+ }catch(e){ window.location.href=url }
+}
+
+function deliver(j,u,mode,p){
+ var name=j.filename||'';
+ last={url:j.url,name:name,src:u,mode:mode,p:p};
+ setStatus('ok','تم. الملف بينزل في التنزيلات.');
+ $('res').style.display='';
+ $('resName').textContent=name||'الملف';
+ $('resNote').textContent='';
+ $('pick').innerHTML='';
+ $('dlv').disabled=false;$('dla').disabled=false;
+ trigger(j.url,name);
+ addHist(name,u,mode,p);
+}
+
+function picker(j,u,mode,p){
+ setStatus('ok','اللينك فيه أكتر من ملف. اختار اللي عايزه:');
+ $('res').style.display='';
+ $('resName').textContent='اختار من '+((j.picker&&j.picker.length)||0)+' ملف';
+ $('resNote').textContent='';
+ var box=$('pick'); box.innerHTML='';
+ (j.picker||[]).forEach(function(it,ix){
+  var b=document.createElement('button');
+  b.className='g sm';
+  b.textContent=(it.type==='photo'?'صورة':'فيديو')+' '+(ix+1);
+  b.onclick=function(){trigger(it.url,'');};
+  box.appendChild(b);
+ });
+ if(j.audio){
+  var b2=document.createElement('button');
+  b2.className='sm'; b2.textContent='الصوت';
+  b2.onclick=function(){trigger(j.audio,j.audioFilename||'');};
+  box.appendChild(b2);
+ }
+ $('dlv').disabled=false;$('dla').disabled=false;
+}
+
+function addHist(name,src,mode,p){
+ var h=[];
+ try{h=JSON.parse(localStorage.getItem('nz_hist')||'[]')}catch(e){h=[]}
+ h.unshift({n:name||src,s:src,m:mode,p:p,t:Date.now()});
+ h=h.slice(0,12);
+ try{localStorage.setItem('nz_hist',JSON.stringify(h))}catch(e){}
+ renderHist();
+}
+
+function renderHist(){
+ var h=[];
+ try{h=JSON.parse(localStorage.getItem('nz_hist')||'[]')}catch(e){h=[]}
+ var box=$('hist');
+ if(!h.length){box.innerHTML='<div class="empty">لسه محمّلتش حاجة من هنا.</div>';return}
+ box.innerHTML='';
+ h.forEach(function(it){
+  var d=document.createElement('div'); d.className='hrow';
+  var t=document.createElement('div'); t.className='t';
+  var pl=({youtube:'يوتيوب',tiktok:'تيك توك',facebook:'فيسبوك',instagram:'إنستجرام',twitter:'تويتر',soundcloud:'ساوند كلاود'})[it.p]||'لينك';
+  t.textContent=it.n;
+  var sub=document.createElement('div'); sub.className='p'; sub.textContent=pl+' • '+(it.m==='audio'?'صوت mp3':'فيديو');
+  t.appendChild(sub);
+  var b=document.createElement('button'); b.className='g sm'; b.textContent='تاني';
+  b.onclick=function(){$('url').value=it.s; go(it.m); window.scrollTo({top:0,behavior:'smooth'});};
+  d.appendChild(t); d.appendChild(b); box.appendChild(d);
+ });
+}
+
+$('dlv').onclick=function(){go('video')};
+$('dla').onclick=function(){go('audio')};
+$('again').onclick=function(){if(last){trigger(last.url,last.name)}};
+$('copy').onclick=function(){
+ if(!last)return;
+ var txt=last.url;
+ function ok(){setStatus('ok','اتنسخ لينك الملف.')}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){window.prompt('انسخ اللينك:',txt)})}
+ else{window.prompt('انسخ اللينك:',txt)}
+};
+$('url').addEventListener('input',function(){
+ var u=norm(this.value), p=detect(u), el=$('plat');
+ if(!u){el.innerHTML='';return}
+ el.innerHTML='<span class="chip">'+p.ar+'</span>';
+});
+$('url').addEventListener('keydown',function(e){if(e.key==='Enter'){go('video')}});
+$('url').addEventListener('paste',function(){var self=this;setTimeout(function(){self.dispatchEvent(new Event('input'))},30)});
+
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('inst').style.display=''});
+var ios=/iphone|ipad/i.test(navigator.userAgent),st=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(ios&&!st)$('inst').style.display='';
+$('inst').onclick=function(){
+ if(dp){dp.prompt();dp=null;$('inst').style.display='none'}
+ else setStatus('','على الآيفون: زرار المشاركة ثم «إضافة إلى الشاشة الرئيسية». على أندرويد: قائمة النقط ثم «تثبيت التطبيق».');
+};
+window.addEventListener('appinstalled',function(){$('inst').style.display='none'});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});
+renderHist();
+</script></body></html>
